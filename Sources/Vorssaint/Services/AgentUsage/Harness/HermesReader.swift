@@ -55,7 +55,7 @@ struct HermesReader: AgentHarnessReader {
             } else {
                 sessionState.turnOpen = true
                 sessionState.turnStarted = date
-                entries.append(.turnBegan(date))
+                entries.insert(.turnBegan(date), at: 0)
             }
         case "tool":
             guard sessionState.turnOpen else { return [] }
@@ -71,7 +71,7 @@ struct HermesReader: AgentHarnessReader {
                     // is work going on all the same.
                     sessionState.turnOpen = true
                     sessionState.turnStarted = date
-                    entries.append(.turnBegan(date))
+                    entries.insert(.turnBegan(date), at: 0)
                 }
             } else {
                 guard sessionState.turnOpen else { return [] }

@@ -566,6 +566,8 @@ final class AgentLogCursor {
     let parent: String?
     /// Replies still being written and the rows read last, for a database.
     var openCode = AgentOpenCodeProgress()
+    /// Rows read last from a Hermes database, used to detect an in-place rewind.
+    var hermesTail: [(id: Int64, session: String)] = []
     var offset: UInt64 = 0
     var identity: UInt64 = 0
     var pending = Data()
@@ -631,6 +633,7 @@ final class AgentLogCursor {
         if offset > 0 { restarted = true }
         self.identity = identity
         offset = 0
+        hermesTail = []
         pending = Data()
         discarding = false
         state = AgentLogState()
